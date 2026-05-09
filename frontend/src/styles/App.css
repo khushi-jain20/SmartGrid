@@ -1,0 +1,247 @@
+:root {
+  --surface: #101318;
+  --surface-alt: #141b26;
+  --text: #e5eaf1;
+  --muted: #97a1b4;
+  --accent: #64e0ff;
+  --accent-strong: #f8a700;
+  --danger: #ff5c84;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', Arial, sans-serif;
+  background: radial-gradient(circle at top, #18212f, #0a0f16 45%);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.login-page,
+.dashboard-page {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.login-panel {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 32px;
+  background: rgba(18, 25, 38, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+}
+
+.login-panel h1 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+}
+
+.login-panel p {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.login-panel label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.login-panel input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.login-panel button {
+  width: 100%;
+  padding: 14px 0;
+  margin-top: 8px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #050709;
+  font-weight: 700;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.topbar h1 {
+  margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.ghost-button {
+  border: 1px solid rgba(100, 224, 255, 0.35);
+  background: transparent;
+  color: var(--text);
+  padding: 12px 18px;
+  border-radius: 14px;
+}
+
+.ghost-button.danger {
+  border-color: rgba(255, 92, 132, 0.35);
+}
+
+.status-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.status-pill {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.status-dot.online {
+  background: #40ff8d;
+}
+
+.status-dot.offline {
+  background: #ff5c84;
+}
+
+.overview-grid,
+.chart-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.overview-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card,
+.chart-card,
+.history-card {
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(16, 19, 24, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card h2,
+.chart-card h3,
+.history-card h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 1.05rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.alert-card {
+  background: rgba(255, 92, 132, 0.14);
+}
+
+.chart-grid {
+  grid-template-columns: 2fr 1fr;
+}
+
+.history-list {
+  max-height: 420px;
+  overflow: auto;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 12px;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+  gap: 12px;
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  align-items: center;
+  color: var(--muted);
+}
+
+.history-row:last-child {
+  border-bottom: none;
+}
+
+.alert {
+  margin-bottom: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 92, 132, 0.12);
+  border: 1px solid rgba(255, 92, 132, 0.3);
+  color: #ffd6e0;
+}
+
+.spinner-overlay {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 8px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
